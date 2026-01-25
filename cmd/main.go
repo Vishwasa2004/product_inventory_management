@@ -2,7 +2,9 @@ package main
 
 import (
 	"database/sql"
+	"fmt"
 	"log"
+	"os"
 	"time"
 
 	"inventory-app/handlers"
@@ -16,7 +18,27 @@ import (
 )
 
 func main() {
-	connStr := "postgresql://neondb_owner:npg_UnjHlx3hk5ui@ep-small-night-a1zat08j-pooler.ap-southeast-1.aws.neon.tech/inven?sslmode=require&channel_binding=require"
+
+	dbHost := os.Getenv("DATABASE_HOST")
+	dbPort := os.Getenv("DATABASE_PORT")
+	dbUser := os.Getenv("DATABASE_USER")
+	dbPassword := os.Getenv("DATABASE_PASSWORD")
+	dbName := os.Getenv("DATABASE_NAME")
+	dbSSL := os.Getenv("DATABASE_SSLMODE")
+
+	if dbSSL == "" {
+		dbSSL = "require"
+	}
+
+	connStr := fmt.Sprintf(
+		"postgres://%s:%s@%s:%s/%s?sslmode=%s",
+		dbUser,
+		dbPassword,
+		dbHost,
+		dbPort,
+		dbName,
+		dbSSL,
+	)
 
 	db, err := sql.Open("postgres", connStr)
 	if err != nil {
