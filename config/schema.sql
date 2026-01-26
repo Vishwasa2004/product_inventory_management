@@ -1,4 +1,4 @@
-create database inven;
+create database inventory;
 
 CREATE TABLE users (
 id SERIAL PRIMARY KEY,
