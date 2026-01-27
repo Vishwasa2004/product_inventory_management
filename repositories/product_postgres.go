@@ -133,7 +133,7 @@ func (r *ProductPostgresRepo) Search(name, category string, userID int) ([]model
 
 func (r *ProductPostgresRepo) LowStock(userID int) ([]models.Product, error) {
 	rows, err := r.DB.Query(`
-		SELECT p.id, p.name, p.quantity, p.sku, p.user_id, 
+		SELECT p.id, p.name, p.price, p.quantity, p.sku, p.user_id, 
 		       p.created_at, p.updated_at, c.id, c.name
 		FROM products p
 		LEFT JOIN categories c ON p.category_id = c.id
@@ -153,7 +153,7 @@ func (r *ProductPostgresRepo) LowStock(userID int) ([]models.Product, error) {
 		var catName sql.NullString
 
 		err := rows.Scan(
-			&p.ID, &p.Name, &p.Quantity, &p.SKU, &p.UserID,
+			&p.ID, &p.Name, &p.Price, &p.Quantity, &p.SKU, &p.UserID,
 			&p.CreatedAt, &p.UpdatedAt, &catID, &catName,
 		)
 		if err != nil {
