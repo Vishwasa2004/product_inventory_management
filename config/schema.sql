@@ -30,6 +30,9 @@ updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 UNIQUE(sku, user_id)
 );
 
+
+
+
 CREATE  INDEX idx_categories_user_id ON categories(user_id);
 CREATE INDEX idx_products_user_id ON products(user_id);
 CREATE INDEX idx_products_category_id ON products(category_id);

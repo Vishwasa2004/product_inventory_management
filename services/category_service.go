@@ -20,15 +20,3 @@ func (s *CategoryService) Add(c *models.Category) error {
 func (s *CategoryService) All(userID int) ([]models.Category, error) {
 	return s.repo.GetAll(userID)
 }
-
-func (s *CategoryService) GetByID(id int, userID int) (*models.Category, error) {
-	return s.repo.GetByID(id, userID)
-}
-
-func (s *CategoryService) HasCategories(userID int) (bool, error) {
-	count, err := s.repo.CountByUserID(userID)
-	if err != nil {
-		return false, err
-	}
-	return count > 0, nil
-}
